@@ -1,0 +1,70 @@
+{
+  "info": {
+    "name": "Parking Lot API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "User Entry",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "http://localhost:8080/parking/v1/user/entry?plateNo=KA01AB1234&type=CAR&owner=Sam"
+        }
+      }
+    },
+    {
+      "name": "User Exit",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "http://localhost:8080/parking/v1/user/exit/1"
+        }
+      }
+    },
+    {
+      "name": "User Pay",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "http://localhost:8080/parking/v1/user/pay/1"
+        }
+      }
+    },
+    {
+      "name": "Admin Add Slot",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "http://localhost:8080/parking/v1/admin/slots"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\\n  \\\"floor\\\":1,\\n  \\\"slotCode\\\":\\\"A1\\\",\\n  \\\"type\\\":\\\"CAR\\\"\\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin List Unpaid",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/parking/v1/admin/unpaid-tickets"
+        }
+      }
+    },
+    {
+      "name": "Admin Create Pricing",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "http://localhost:8080/parking/v1/admin/pricing"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\\n  \\\"type\\\":\\\"CAR\\\",\\n  \\\"hourlyRate\\\":20.0,\\n  \\\"freeMinutes\\\":120\\n}"
+        }
+      }
+    }
+  ]
+}
